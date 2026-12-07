@@ -8,12 +8,12 @@
     @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
 
     :root {
-      --liquid-bg: rgba(244, 247, 255, 0.14);
-      --liquid-inner: rgba(235, 242, 255, 0.14);
-      --text-primary: #f6f8ff;
-      --text-secondary: #e4eafc;
-      --accent: #a6b8e8;
-      --accent-glow: rgba(120, 145, 210, 0.36);
+      --liquid-bg: rgba(244, 247, 255, 0.13);
+      --liquid-inner: rgba(235, 242, 255, 0.13);
+      --text-primary: #f7f9ff;
+      --text-secondary: #e2e8fc;
+      --accent: #9fb2e8;
+      --accent-glow: rgba(118, 142, 212, 0.36);
       --glass-rim: rgba(255, 255, 255, 0.52);
     }
 
@@ -32,7 +32,7 @@
       align-items: center;
       padding: 32px 16px;
       overflow-x: hidden;
-      background: linear-gradient(165deg, #161b29 0%, #20283d 48%, #121622 100%);
+      background: linear-gradient(168deg, #0e1320 0%, #192236 48%, #0b0e18 100%);
       position: relative;
     }
 
@@ -48,16 +48,16 @@
       inset: 0;
       z-index: 1;
       background:
-        radial-gradient(circle at 50% 35%, rgba(92, 114, 168, 0.14) 0%, rgba(10, 13, 22, 0.58) 100%);
+        radial-gradient(circle at 50% 30%, rgba(112, 136, 198, 0.12) 0%, rgba(7, 10, 18, 0.62) 100%);
       pointer-events: none;
-      animation: lightningPulse 11s infinite;
+      animation: lightningPulse 12s infinite;
     }
 
     @keyframes lightningPulse {
       0%, 92%, 100% { background-color: transparent; }
-      93% { background-color: rgba(190, 210, 255, 0.09); }
+      93% { background-color: rgba(196, 214, 255, 0.08); }
       94% { background-color: transparent; }
-      95.5% { background-color: rgba(190, 210, 255, 0.14); }
+      95.5% { background-color: rgba(196, 214, 255, 0.13); }
       97% { background-color: transparent; }
     }
 
@@ -67,9 +67,9 @@
       overflow: hidden;
       background: linear-gradient(
         145deg,
-        rgba(255, 255, 255, 0.2) 0%,
+        rgba(255, 255, 255, 0.19) 0%,
         var(--liquid-bg) 45%,
-        rgba(165, 185, 235, 0.1) 100%
+        rgba(165, 185, 235, 0.09) 100%
       );
       backdrop-filter: blur(8px) saturate(165%) brightness(1.04);
       -webkit-backdrop-filter: blur(8px) saturate(165%) brightness(1.04);
@@ -79,8 +79,8 @@
       width: 100%;
       padding: 36px 28px;
       box-shadow:
-        0 26px 65px rgba(5, 8, 16, 0.52),
-        0 0 0 1px rgba(255, 255, 255, 0.16),
+        0 26px 65px rgba(4, 7, 14, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.15),
         inset 0 2px 3px rgba(255, 255, 255, 0.72),
         inset 0 -3px 8px rgba(145, 170, 230, 0.22),
         inset 2px 0 6px rgba(255, 255, 255, 0.34);
@@ -133,14 +133,14 @@
       text-decoration: none;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.52);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.5);
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .back-link:hover {
-      background: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.32);
       transform: translateX(-2px);
     }
 
@@ -164,23 +164,33 @@
 
     .question-box {
       font-family: 'Lora', serif;
-      font-size: 21px;
+      font-size: 20.5px;
       font-weight: 600;
-      line-height: 1.48;
+      line-height: 1.5;
       color: var(--text-primary);
       padding: 18px 20px;
       margin-bottom: 22px;
       border-radius: 22px;
       background: linear-gradient(
         155deg,
-        rgba(255, 255, 255, 0.18) 0%,
+        rgba(255, 255, 255, 0.17) 0%,
         var(--liquid-inner) 100%
       );
       border: 1px solid rgba(255, 255, 255, 0.46);
       box-shadow:
         inset 0 1.5px 1px rgba(255, 255, 255, 0.68),
         0 8px 24px rgba(5, 8, 16, 0.25);
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.68);
+    }
+
+    .sub-feeling {
+      display: block;
+      margin-top: 8px;
+      font-style: italic;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.6;
     }
 
     .photo-showcase {
@@ -192,14 +202,14 @@
     .photo-frame {
       max-width: 310px;
       width: 100%;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.17);
       backdrop-filter: blur(6px) saturate(150%);
       -webkit-backdrop-filter: blur(6px) saturate(150%);
       padding: 9px 9px 14px;
       border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.54);
       box-shadow:
-        0 14px 32px rgba(5, 8, 16, 0.36),
+        0 14px 32px rgba(5, 8, 16, 0.38),
         inset 0 1.5px 1px rgba(255, 255, 255, 0.72);
       cursor: pointer;
       transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
@@ -207,12 +217,12 @@
 
     .photo-frame:hover {
       transform: translateY(-5px) scale(1.02);
-      box-shadow: 0 20px 40px rgba(5, 8, 16, 0.45);
+      box-shadow: 0 20px 40px rgba(5, 8, 16, 0.48);
     }
 
     .photo-frame.active {
       transform: scale(1.05);
-      box-shadow: 0 22px 44px rgba(130, 156, 225, 0.42);
+      box-shadow: 0 22px 44px rgba(130, 156, 225, 0.44);
     }
 
     .photo-frame img {
@@ -230,7 +240,7 @@
       color: var(--text-primary);
       margin-top: 8px;
       line-height: 1.2;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.68);
     }
 
     .third-page-wrap {
@@ -246,7 +256,7 @@
       align-items: center;
       gap: 7px;
       text-decoration: none;
-      background: linear-gradient(135deg, rgba(126, 152, 218, 0.68) 0%, rgba(86, 112, 180, 0.78) 100%);
+      background: linear-gradient(135deg, rgba(122, 148, 214, 0.68) 0%, rgba(82, 108, 176, 0.78) 100%);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       color: #ffffff;
@@ -286,6 +296,9 @@
 
     <div class="question-box reveal-item delay-2">
       Tumi chole gele amake emon cute gift ke dibe?
+      <span class="sub-feeling">
+        Even when the clouds feel heavy and I'm far away, you still mean the world to me—and I never want to lose what we have.
+      </span>
     </div>
 
     <section class="photo-showcase reveal-item delay-3" aria-label="Cute gift memory photo">
@@ -295,7 +308,7 @@
           alt="Cute handwritten gift note"
           id="giftPhoto"
         />
-        <figcaption class="photo-caption">a gift full of love</figcaption>
+        <figcaption class="photo-caption">something you made with so much care</figcaption>
       </figure>
     </section>
 
@@ -334,63 +347,102 @@
       height = canvas.height = window.innerHeight;
     });
 
-    class SorryWord {
+    /* Layered Drifting Storm Clouds */
+    class StormCloud {
       constructor(initial = false) {
         this.reset(initial);
       }
       reset(initial = false) {
-        this.x = initial ? Math.random() * (width + 200) - 100 : -140 - Math.random() * 140;
-        this.y = Math.random() * height;
-        this.fontSize = 18 + Math.random() * 24;
-        this.speedX = 0.85 + Math.random() * 1.15;
-        this.speedY = 0.25 + Math.random() * 0.45;
-        this.tilt = -0.14 + (Math.random() - 0.5) * 0.12;
-        this.alpha = 0.11 + Math.random() * 0.16;
-        this.phase = Math.random() * Math.PI * 2;
+        this.width = 240 + Math.random() * 260;
+        this.height = 60 + Math.random() * 60;
+        this.x = initial ? Math.random() * (width + this.width) - this.width * 0.5 : -this.width - 70;
+        this.y = 16 + Math.random() * (height * 0.45);
+        this.speedX = 0.24 + Math.random() * 0.36;
+        this.alpha = 0.16 + Math.random() * 0.22;
+        this.puffs = [
+          { dx: -0.3, dy: 0.14, r: 0.35 },
+          { dx: -0.06, dy: -0.1, r: 0.46 },
+          { dx: 0.22, dy: 0.08, r: 0.38 }
+        ];
       }
       update(gust) {
-        this.phase += 0.015;
-        this.x += this.speedX + gust + pointerX * 0.3;
-        this.y += this.speedY + Math.sin(this.phase) * 0.22;
-
-        if (this.x > width + 180 || this.y > height + 60) {
+        this.x += this.speedX + gust * 0.35;
+        if (this.x - this.width * 0.6 > width) {
           this.reset(false);
         }
       }
       draw() {
         ctx.save();
         ctx.translate(this.x, this.y);
-        ctx.rotate(this.tilt);
-        ctx.font = `italic 600 ${this.fontSize}px 'Lora', serif`;
-        ctx.fillStyle = `rgba(196, 212, 255, ${this.alpha})`;
-        ctx.fillText('sorry', 0, 0);
+        const grad = ctx.createLinearGradient(0, -this.height * 0.5, 0, this.height * 0.6);
+        grad.addColorStop(0, `rgba(128, 150, 204, ${this.alpha})`);
+        grad.addColorStop(1, `rgba(26, 35, 58, ${this.alpha * 1.2})`);
+        ctx.fillStyle = grad;
+
+        this.puffs.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.dx * this.width, p.dy * this.height, p.r * this.height, 0, Math.PI * 2);
+          ctx.fill();
+        });
         ctx.restore();
       }
     }
 
+    /* Soft Luminous Rain Ripples */
+    class RainRipple {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * width;
+        this.y = height * 0.55 + Math.random() * (height * 0.42);
+        this.radius = 1;
+        this.maxRadius = 18 + Math.random() * 24;
+        this.alpha = 0.22 + Math.random() * 0.16;
+        this.speed = 0.35 + Math.random() * 0.3;
+      }
+      update() {
+        this.radius += this.speed;
+        this.alpha *= 0.985;
+        if (this.radius >= this.maxRadius || this.alpha <= 0.01) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.strokeStyle = `rgba(190, 212, 255, ${this.alpha})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(this.x, this.y, this.radius * 1.6, this.radius * 0.45, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    /* Slanted Storm Raindrops */
     class RainDrop {
       constructor() {
         this.reset(true);
       }
       reset(initial = false) {
-        this.x = Math.random() * (width + 160);
-        this.y = initial ? Math.random() * height : -30;
-        this.len = 12 + Math.random() * 14;
-        this.speedY = 7 + Math.random() * 5;
-        this.windX = -2.2 - Math.random() * 1.2;
-        this.alpha = 0.08 + Math.random() * 0.12;
+        this.x = Math.random() * (width + 180);
+        this.y = initial ? Math.random() * height : -35;
+        this.len = 14 + Math.random() * 16;
+        this.speedY = 7.8 + Math.random() * 5.2;
+        this.windX = -2.4 - Math.random() * 1.2;
+        this.alpha = 0.11 + Math.random() * 0.14;
       }
       update() {
         this.x += this.windX + pointerX * 0.5;
         this.y += this.speedY;
-        if (this.y > height + 30 || this.x < -40) {
+        if (this.y > height + 35 || this.x < -45) {
           this.reset(false);
         }
       }
       draw() {
         ctx.save();
-        ctx.strokeStyle = `rgba(185, 205, 255, ${this.alpha})`;
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = `rgba(196, 216, 255, ${this.alpha})`;
+        ctx.lineWidth = 1.1;
         ctx.beginPath();
         ctx.moveTo(this.x, this.y);
         ctx.lineTo(this.x + this.windX * 2.4, this.y + this.len);
@@ -399,12 +451,15 @@
       }
     }
 
-    const sorryWords = [];
+    const clouds = [];
+    const ripples = [];
     const rainDrops = [];
-    const SORRY_COUNT = width < 600 ? 18 : 30;
-    const RAIN_COUNT = width < 600 ? 35 : 65;
+    const CLOUD_COUNT = width < 600 ? 6 : 10;
+    const RIPPLE_COUNT = width < 600 ? 8 : 14;
+    const RAIN_COUNT = width < 600 ? 45 : 80;
 
-    for (let i = 0; i < SORRY_COUNT; i++) sorryWords.push(new SorryWord(true));
+    for (let i = 0; i < CLOUD_COUNT; i++) clouds.push(new StormCloud(true));
+    for (let i = 0; i < RIPPLE_COUNT; i++) ripples.push(new RainRipple());
     for (let i = 0; i < RAIN_COUNT; i++) rainDrops.push(new RainDrop());
 
     let stormTime = 0;
@@ -413,8 +468,9 @@
       const gust = (Math.sin(stormTime) + 0.5) * 0.45;
 
       ctx.clearRect(0, 0, width, height);
+      clouds.forEach((c) => { c.update(gust); c.draw(); });
+      ripples.forEach((rp) => { rp.update(); rp.draw(); });
       rainDrops.forEach((r) => { r.update(); r.draw(); });
-      sorryWords.forEach((w) => { w.update(gust); w.draw(); });
 
       requestAnimationFrame(animateStorm);
     }
