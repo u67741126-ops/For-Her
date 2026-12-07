@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You 🤍</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+    :root {
+      --bg-image: url('yu-kato-824OwkP7sgk-unsplash.jpg');
+      --liquid-bg: rgba(255, 244, 247, 0.14);
+      --liquid-inner: rgba(255, 248, 250, 0.16);
+      --text-primary: #221317;
+      --text-secondary: #2a181d;
+      --accent: #b64e60;
+      --accent-glow: rgba(214, 108, 126, 0.42);
+      --glass-rim: rgba(255, 255, 255, 0.68);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 32px 16px;
+      overflow-x: hidden;
+      background-color: #2b2129;
+      position: relative;
+    }
+
+    .bg-scene {
+      position: fixed;
+      inset: -4%;
+      z-index: 0;
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center 45%;
+      filter: saturate(1.18) contrast(1.04) brightness(1.03);
+      animation: kenBurns 26s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(
+        circle at 50% 42%,
+        rgba(255, 232, 239, 0.06) 0%,
+        rgba(26, 15, 24, 0.34) 100%
+      );
+      pointer-events: none;
+    }
+
+    #sakuraBack {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      z-index: 3;
+      overflow: hidden;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.26) 0%,
+        var(--liquid-bg) 42%,
+        rgba(255, 218, 229, 0.12) 100%
+      );
+      backdrop-filter: blur(8px) saturate(185%) brightness(1.06);
+      -webkit-backdrop-filter: blur(8px) saturate(185%) brightness(1.06);
+      border: 1.2px solid var(--glass-rim);
+      border-radius: 32px;
+      max-width: 540px;
+      width: 100%;
+      padding: 38px 30px;
+      box-shadow:
+        0 26px 65px rgba(18, 10, 16, 0.32),
+        0 0 0 1px rgba(255, 255, 255, 0.22),
+        inset 0 2px 3px rgba(255, 255, 255, 0.85),
+        inset 0 -3px 8px rgba(255, 195, 212, 0.28),
+        inset 2px 0 6px rgba(255, 255, 255, 0.42);
+      text-align: center;
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(
+          ellipse 95% 38% at 50% -4%,
+          rgba(255, 255, 255, 0.62) 0%,
+          rgba(255, 255, 255, 0.14) 52%,
+          transparent 100%
+        ),
+        linear-gradient(
+          125deg,
+          rgba(255, 255, 255, 0.22) 0%,
+          transparent 36%,
+          transparent 68%,
+          rgba(255, 210, 224, 0.18) 100%
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    #sakuraFront {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeSlideUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.32s; }
+    .delay-3 { animation-delay: 0.50s; }
+    .delay-4 { animation-delay: 0.70s; }
+    .delay-5 { animation-delay: 0.90s; }
+    .delay-6 { animation-delay: 1.05s; }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1.0) translate3d(0, 0, 0); }
+      50% { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0); }
+      100% { transform: scale(1.09) translate3d(1%, -1.4%, 0); }
+    }
+
+    @keyframes fadeSlideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      padding: 6px 15px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.55); opacity: 0.35; }
+    }
+
+    h1 {
+      font-family: 'Lora', serif;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.38;
+      margin-bottom: 24px;
+      color: var(--text-primary);
+      text-shadow:
+        0 1px 14px rgba(255, 245, 248, 0.95),
+        0 0 24px rgba(255, 255, 255, 0.75);
+    }
+
+    .polaroid-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .polaroid {
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px) saturate(160%);
+      -webkit-backdrop-filter: blur(6px) saturate(160%);
+      padding: 8px 8px 13px;
+      border-radius: 12px;
+      box-shadow:
+        0 10px 26px rgba(22, 12, 18, 0.2),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      cursor: pointer;
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+      user-select: none;
+    }
+
+    .polaroid:first-child { transform: rotate(-2.2deg); }
+    .polaroid:last-child { transform: rotate(2.2deg); }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.03);
+      box-shadow: 0 18px 34px rgba(22, 12, 18, 0.28);
+      z-index: 4;
+    }
+
+    .polaroid.active {
+      transform: rotate(0deg) scale(1.06) translateY(-6px);
+      box-shadow: 0 22px 42px rgba(182, 78, 96, 0.38);
+      z-index: 5;
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 7px;
+      display: block;
+      background: rgba(255, 235, 240, 0.3);
+      transition: filter 0.35s ease;
+    }
+
+    .polaroid:hover img {
+      filter: brightness(1.03);
+    }
+
+    .caption {
+      font-family: 'Caveat', cursive;
+      font-size: 20.5px;
+      color: #28161b;
+      margin-top: 8px;
+      line-height: 1.2;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+    }
+
+    .letter {
+      font-family: 'Lora', serif;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.82;
+      color: var(--text-secondary);
+      text-align: left;
+      margin-bottom: 22px;
+      padding: 20px 22px;
+      border-radius: 22px;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        var(--liquid-inner) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.82),
+        inset 0 -1px 4px rgba(255, 200, 216, 0.22),
+        0 8px 24px rgba(20, 12, 18, 0.1);
+      text-shadow:
+        0 1px 12px rgba(255, 245, 248, 0.92),
+        0 0 18px rgba(255, 255, 255, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+      margin: 20px 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .memory-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(212, 104, 122, 0.78) 0%, rgba(176, 72, 90, 0.84) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      padding: 14px 28px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      box-shadow:
+        0 10px 24px var(--accent-glow),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.7);
+    }
+
+    .memory-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.42),
+        transparent
+      );
+      animation: btnShimmer 4.5s infinite;
+    }
+
+    @keyframes btnShimmer {
+      0%, 65% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .memory-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(182, 78, 96, 0.52);
+    }
+
+    .memory-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .next-page-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.78);
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .next-page-link:hover {
+      background: rgba(255, 255, 255, 0.46);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(22, 12, 18, 0.16);
+    }
+
+    .memory-wrapper {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease,
+        margin-top 0.45s ease;
+      margin-top: 0;
+    }
+
+    .memory-wrapper.visible {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 18px;
+    }
+
+    .memory-inner {
+      overflow: hidden;
+    }
+
+    .memory-box {
+      background: rgba(255, 246, 249, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.82),
+        0 10px 25px rgba(22, 12, 18, 0.12);
+    }
+
+    .memory-caption {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--text-primary);
+      line-height: 1.7;
+      text-shadow:
+        0 1px 12px rgba(255, 245, 248, 0.92),
+        0 0 18px rgba(255, 255, 255, 0.72);
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #2c191f;
+      text-shadow: 0 1px 10px rgba(255, 248, 250, 0.95);
+      letter-spacing: 0.2px;
+    }
+
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10;
+      font-size: 16px;
+      animation: floatHeartUp 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatHeartUp {
+      0% { opacity: 0; transform: translate(-50%, 0) scale(0.6) rotate(0deg); }
+      20% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--drift-x)), -130px) scale(1.25) rotate(var(--rot));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 30px 18px; border-radius: 26px; }
+      h1 { font-size: 22px; }
+      .polaroid-strip { gap: 12px; }
+      .letter { padding: 16px 16px; font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-scene" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+  <canvas id="sakuraBack" aria-hidden="true"></canvas>
+
+  <main class="card" id="glassCard">
+    <span class="tag reveal-item delay-1">
+      <span class="pulse-dot"></span>
+      I’m really sorry
+    </span>
+
+    <h1 class="reveal-item delay-2">I hate being the reason you’re sad today.</h1>
+
+    <section class="polaroid-strip reveal-item delay-3" aria-label="Favorite moments together">
+      <figure class="polaroid" tabindex="0">
+        <img src="https://i.postimg.cc/mg7BZjqY/Whats-App-Image-2026-11-21-at-20-00-09.jpg" alt="Favorite moment together" />
+        <figcaption class="caption">a favorite moment</figcaption>
+      </figure>
+      <figure class="polaroid" tabindex="0">
+        <img src="https://i.postimg.cc/3NrFNtny/IMG20260320194754.jpg" alt="Another moment together" />
+        <figcaption class="caption">holding onto us</figcaption>
+      </figure>
+    </section>
+
+    <div class="letter reveal-item delay-4">
+      <p>
+        I know I let you down with my words and behaviour, and I don't want to make excuses for it. Seeing you hurt because of me is the hardest feeling—especially when I’m far away and can't just sit beside you and hold your hand.
+      </p>
+      <p>
+        Take all the time you need to feel how you feel. You don't owe me a quick reply or a cheerful tone right now. I love you deeply, and I’m right here whenever you're ready.
+      </p>
+    </div>
+
+    <div class="divider reveal-item delay-5"></div>
+
+    <div class="actions reveal-item delay-5">
+      <button class="memory-btn" id="revealBtn" type="button">Tap when you want a quiet reminder 🤍</button>
+      <a class="next-page-link" href="for-you-2.html">If you're still not happy, go here →</a>
+    </div>
+
+    <div class="memory-wrapper" id="memoryWrapper">
+      <div class="memory-inner">
+        <div class="memory-box">
+          <p class="memory-caption">
+            "Looking at these reminds me of how much warmth you bring into my life—and how deeply I want to care for your heart, not hurt it. Take all the space you need; I'm right here."
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-note reveal-item delay-6">No rush, no pressure. Just sending you love across the distance.</p>
+  </main>
+
+  <canvas id="sakuraFront" aria-hidden="true"></canvas>
+
+  <script>
+    const revealBtn = document.getElementById('revealBtn');
+    const memoryWrapper = document.getElementById('memoryWrapper');
+
+    function spawnFloatingHearts(originX, originY) {
+      const symbols = ['🤍', '🌸', '✨'];
+      for (let i = 0; i < 8; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-heart';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${originX + (Math.random() - 0.5) * 90}px`;
+        el.style.top = `${originY}px`;
+        el.style.setProperty('--drift-x', `${(Math.random() - 0.5) * 110}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 50}deg`);
+        el.style.animationDelay = `${i * 0.06}s`;
+        document.body.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+      }
+    }
+
+    revealBtn.addEventListener('click', () => {
+      const isOpen = memoryWrapper.classList.toggle('visible');
+      revealBtn.textContent = isOpen
+        ? 'Hide reminder 🤍'
+        : 'Tap when you want a quiet reminder 🤍';
+
+      if (isOpen) {
+        const rect = revealBtn.getBoundingClientRect();
+        spawnFloatingHearts(rect.left + rect.width / 2, rect.top);
+      }
+    });
+
+    const polaroids = document.querySelectorAll('.polaroid');
+    polaroids.forEach((card) => {
+      card.addEventListener('click', () => {
+        const wasActive = card.classList.contains('active');
+        polaroids.forEach((p) => p.classList.remove('active'));
+        if (!wasActive) card.classList.add('active');
+      });
+    });
+
+    const glassCard = document.getElementById('glassCard');
+    let pointerX = 0;
+    let pointerY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
+      pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+      glassCard.style.transform = `perspective(1100px) rotateY(${pointerX * 2.4}deg) rotateX(${-pointerY * 2.4}deg)`;
+    });
+
+    window.addEventListener('mouseleave', () => {
+      glassCard.style.transform = 'perspective(1100px) rotateY(0deg) rotateX(0deg)';
+    });
+
+    const backCanvas = document.getElementById('sakuraBack');
+    const frontCanvas = document.getElementById('sakuraFront');
+    const backCtx = backCanvas.getContext('2d');
+    const frontCtx = frontCanvas.getContext('2d');
+
+    let width = (backCanvas.width = frontCanvas.width = window.innerWidth);
+    let height = (backCanvas.height = frontCanvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      width = backCanvas.width = frontCanvas.width = window.innerWidth;
+      height = backCanvas.height = frontCanvas.height = window.innerHeight;
+    });
+
+    class SakuraPetal {
+      constructor(layer = 'back', initial = false) {
+        this.layer = layer;
+        this.reset(initial);
+      }
+      reset(initial = false) {
+        const isFront = this.layer === 'front';
+        this.x = Math.random() * (width + 120) - 60;
+        this.y = initial ? Math.random() * height : -25;
+        this.size = isFront ? 8 + Math.random() * 6 : 6 + Math.random() * 7;
+        this.speedY = isFront ? 0.8 + Math.random() * 0.9 : 0.55 + Math.random() * 0.8;
+        this.windX = isFront ? 0.55 + Math.random() * 0.65 : 0.35 + Math.random() * 0.55;
+        this.swayAmp = 0.7 + Math.random() * 1.2;
+        this.swayFreq = 0.015 + Math.random() * 0.018;
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin = (Math.random() - 0.5) * 0.04;
+        this.flipSpeed = 0.02 + Math.random() * 0.03;
+        this.flipPhase = Math.random() * Math.PI * 2;
+        this.opacity = isFront ? 0.55 + Math.random() * 0.3 : 0.62 + Math.random() * 0.32;
+        this.phase = Math.random() * 100;
+      }
+      update(windGust) {
+        this.phase += this.swayFreq;
+        this.flipPhase += this.flipSpeed;
+        this.x += this.windX + windGust + Math.sin(this.phase) * this.swayAmp + pointerX * 0.4;
+        this.y += this.speedY;
+        this.angle += this.spin;
+
+        if (this.y > height + 30 || this.x > width + 60) {
+          this.reset(false);
+          if (Math.random() > 0.45) {
+            this.x = -20;
+            this.y = Math.random() * height * 0.85;
+          }
+        }
+      }
+      draw(ctx) {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+        const flutter = 0.45 + 0.55 * Math.abs(Math.sin(this.flipPhase));
+        ctx.scale(1, flutter);
+        ctx.globalAlpha = this.opacity;
+
+        const grad = ctx.createRadialGradient(0, -this.size * 0.2, 1, 0, 0, this.size * 1.2);
+        grad.addColorStop(0, '#fff7f9');
+        grad.addColorStop(0.55, '#ffb7c8');
+        grad.addColorStop(1, '#f48fa8');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, -this.size);
+        ctx.bezierCurveTo(
+          this.size * 0.9, -this.size * 0.5,
+          this.size * 0.85, this.size * 0.65,
+          this.size * 0.18, this.size
+        );
+        ctx.lineTo(0, this.size * 0.72);
+        ctx.lineTo(-this.size * 0.18, this.size);
+        ctx.bezierCurveTo(
+          -this.size * 0.85, this.size * 0.65,
+          -this.size * 0.9, -this.size * 0.5,
+          0, -this.size
+        );
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    const backPetals = [];
+    const frontPetals = [];
+    const BACK_COUNT = width < 600 ? 28 : 48;
+    const FRONT_COUNT = width < 600 ? 6 : 11;
+
+    for (let i = 0; i < BACK_COUNT; i++) backPetals.push(new SakuraPetal('back', true));
+    for (let i = 0; i < FRONT_COUNT; i++) frontPetals.push(new SakuraPetal('front', true));
+
+    let time = 0;
+    function animate() {
+      time += 0.008;
+      const windGust = (Math.sin(time) + 0.6) * 0.32;
+
+      backCtx.clearRect(0, 0, width, height);
+      frontCtx.clearRect(0, 0, width, height);
+
+      backPetals.forEach((p) => { p.update(windGust); p.draw(backCtx); });
+      frontPetals.forEach((p) => { p.update(windGust * 1.25); p.draw(frontCtx); });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
